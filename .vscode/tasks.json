@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: watch",
+      "type": "npm",
+      "script": "watch",
+      "problemMatcher": [
+        "$esbuild-watch",
+        "$tsc-watch"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "never",
+        "group": "watchers"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "npm: compile",
+      "type": "npm",
+      "script": "compile",
+      "problemMatcher": ["$esbuild", "$tsc"],
+      "group": "build"
+    },
+    {
+      "label": "npm: package",
+      "type": "npm",
+      "script": "package",
+      "problemMatcher": ["$esbuild", "$tsc"],
+      "group": "build"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "name": "api-to-typescript",
+  "displayName": "API Studio — TypeScript, Zod, Yup & Validators",
+  "description": "Premium JSON → TypeScript interface studio with Zod, Yup, io-ts, runtime validators, live preview, history, and large-JSON streaming parse.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "typescript",
+    "interface",
+    "json",
+    "api",
+    "zod",
+    "yup",
+    "io-ts",
+    "validator",
+    "openapi",
+    "generator"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "apiToTypescript.generateFromClipboard",
+        "title": "Generate Interface from Clipboard",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateInterface",
+        "title": "Generate Interface",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateFromSelection",
+        "title": "Generate TypeScript Interface",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateFromFile",
+        "title": "Generate Interface from JSON File",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateIntoActiveFile",
+        "title": "Generate Interface into Active TypeScript File",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.openGeneratorPanel",
+        "title": "Open Generator Panel",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateZod",
+        "title": "Generate Zod Schema from Clipboard",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateYup",
+        "title": "Generate Yup Schema from Clipboard",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateIoTs",
+        "title": "Generate io-ts Types from Clipboard",
+        "category": "API to TypeScript"
+      },
+      {
+        "command": "apiToTypescript.generateValidators",
+        "title": "Generate Runtime Validators from Clipboard",
+        "category": "API to TypeScript"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "apiToTypescript.generateFromSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "apiToTypescript.generateFromClipboard"
+        },
+        {
+          "command": "apiToTypescript.generateInterface"
+        },
+        {
+          "command": "apiToTypescript.generateFromSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "apiToTypescript.generateFromFile"
+        },
+        {
+          "command": "apiToTypescript.generateIntoActiveFile",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact"
+        },
+        {
+          "command": "apiToTypescript.openGeneratorPanel"
+        },
+        {
+          "command": "apiToTypescript.generateZod"
+        },
+        {
+          "command": "apiToTypescript.generateYup"
+        },
+        {
+          "command": "apiToTypescript.generateIoTs"
+        },
+        {
+          "command": "apiToTypescript.generateValidators"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "API to TypeScript Interface Generator",
+      "properties": {
+        "apiToTypescript.interfaceName": {
+          "type": "string",
+          "default": "RootModel",
+          "markdownDescription": "Fallback root interface / type name when auto-detect is off or cannot infer a name."
+        },
+        "apiToTypescript.autoDetectRootName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically infer the root type name from JSON shape, OpenAPI title, or filename."
+        },
+        "apiToTypescript.outputFormat": {
+          "type": "string",
+          "enum": ["typescript", "zod", "yup", "iots", "validators"],
+          "default": "typescript",
+          "enumDescriptions": [
+            "TypeScript interfaces / types",
+            "Zod schemas",
+            "Yup schemas",
+            "io-ts codecs",
+            "Zero-dependency runtime validators"
+          ],
+          "description": "Default output format for generation commands and the studio panel."
+        },
+        "apiToTypescript.useExport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prefix generated declarations with the `export` keyword."
+        },
+        "apiToTypescript.declarationKind": {
+          "type": "string",
+          "enum": ["interface", "type"],
+          "default": "interface",
+          "enumDescriptions": [
+            "Emit `interface Name { ... }`",
+            "Emit `type Name = { ... }`"
+          ],
+          "description": "Whether to generate interfaces or type aliases for object shapes."
+        },
+        "apiToTypescript.quoteStyle": {
+          "type": "string",
+          "enum": ["single", "double"],
+          "default": "single",
+          "enumDescriptions": [
+            "Use single quotes for quoted property names ('my-key')",
+            "Use double quotes for quoted property names (\"my-key\")"
+          ],
+          "description": "Quote style for property names that are not valid identifiers."
+        },
+        "apiToTypescript.indentation": {
+          "type": "number",
+          "enum": [2, 4],
+          "default": 2,
+          "description": "Number of spaces used to indent generated properties."
+        },
+        "apiToTypescript.semicolons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Emit semicolons after properties and type aliases."
+        },
+        "apiToTypescript.sortProperties": {
+          "type": "string",
+          "enum": ["alphabetical", "source"],
+          "default": "alphabetical",
+          "enumDescriptions": [
+            "Sort properties alphabetically by key name",
+            "Preserve the original JSON key order"
+          ],
+          "description": "How to order properties inside generated declarations."
+        },
+        "apiToTypescript.generateReadonly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prefix generated properties with the `readonly` modifier."
+        },
+        "apiToTypescript.optionalProperties": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mark all generated properties as optional."
+        },
+        "apiToTypescript.detectFormats": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect ISO dates, UUIDs, emails, URLs, and unix timestamps as specialized types."
+        },
+        "apiToTypescript.detectEnums": {
+          "type": "boolean",
+          "default": true,
+          "description": "Infer string unions or enums from repeated discrete string literals (e.g. status values)."
+        },
+        "apiToTypescript.enumStyle": {
+          "type": "string",
+          "enum": ["union", "enum"],
+          "default": "union",
+          "enumDescriptions": [
+            "Emit `type Status = \"Pending\" | \"Approved\"`",
+            "Emit `enum Status { Pending = \"Pending\", ... }`"
+          ],
+          "description": "How to emit inferred string enumerations."
+        },
+        "apiToTypescript.maxEnumValues": {
+          "type": "number",
+          "default": 20,
+          "minimum": 2,
+          "maximum": 64,
+          "description": "Maximum distinct string literals allowed for enum / union inference."
+        },
+        "apiToTypescript.selectionOutput": {
+          "type": "string",
+          "enum": ["replace", "newFile"],
+          "default": "replace",
+          "enumDescriptions": [
+            "Replace the selected JSON with the generated TypeScript interfaces.",
+            "Open the generated interfaces in a new untitled TypeScript file."
+          ],
+          "description": "Where to place interfaces generated from an editor selection."
+        },
+        "apiToTypescript.typescriptOutput": {
+          "type": "string",
+          "enum": ["ask", "newFile", "updateActive"],
+          "default": "ask",
+          "enumDescriptions": [
+            "Ask whether to open a new file or update the active TypeScript file",
+            "Always open a new untitled TypeScript document",
+            "Merge into the active TypeScript / TSX editor when available"
+          ],
+          "description": "Where clipboard/file generation writes TypeScript declarations."
+        },
+        "apiToTypescript.insertAtCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert generated interfaces at the current cursor position when an editor is active (non-selection flows)."
+        },
+        "apiToTypescript.maxJsonSizeMb": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Maximum JSON size (MB) accepted by the parser."
+        },
+        "apiToTypescript.largeJsonOptimizeKb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 64,
+          "maximum": 8192,
+          "description": "Above this size (KB), expensive enum inference is disabled for faster generation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix"
+  },
+  "dependencies": {
+    "typescript": "^5.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.3.1",
+    "@typescript-eslint/parser": "^7.3.1",
+    "esbuild": "^0.20.2",
+    "eslint": "^8.57.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.4.3"
+  }
+}
